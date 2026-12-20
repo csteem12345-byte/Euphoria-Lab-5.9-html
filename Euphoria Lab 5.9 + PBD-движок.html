@@ -1566,7 +1566,7 @@ function loop(now){
    else if(mode=='STAND'&&PA.brace>0.25)mtxt='закрывается руками (brace)';
    else if(mode=='STAND'&&stp)mtxt='шаг + мах рук (PA 2.0)';
    if(TEST.walkOn&&mode==='STAND')mtxt+=' · 🚶 ходьба';
-   if(TEST.car)mtxt+=' · 🚗 '+TEST.car.speed.toFixed(1)+' м/с';
+   if(TEST.car)mtxt+=' ·  '+TEST.car.speed.toFixed(1)+' м/с';
    $('#st').innerHTML=MAPS[mi][0]+' · HP '+Math.round(hp)+' · '+mass+' кг · '+mtxt+' · '+cm.v.length().toFixed(1)+' м/с'+(game?' · 🎮 WASD/Space/клик':'')+(STUN.t>0?' · 😵 оглушён '+STUN.t.toFixed(1)+'с':'')+(IR.show>0?' · 💥 удар '+IR.last:'');
  }
 }
@@ -1638,7 +1638,7 @@ function sync(){if(!on||!grp)return;
  for(const o of ms){const u=o.userData;if(u.p!==undefined){const p=P[u.p];o.position.set(p.x,p.y,p.z)}
   else{const A=P[u.a],B2=P[u.b];a3.set(A.x,A.y,A.z);b3.set(B2.x,B2.y,B2.z);const L=a3.distanceTo(b3)||1e-3;o.position.addVectors(a3,b3).multiplyScalar(.5);b3.sub(a3).divideScalar(L);qq.setFromUnitVectors(Yv,b3);o.quaternion.copy(qq);o.scale.set(u.r,L,u.r)}}
  const f=frame(),h=P[2];nose.position.set(h.x+f.fx*.1,h.y+.02,h.z+f.fz*.1);
- if(++n%15===0){const c=P[1].y;$('#pbds').textContent=(stun>0?'😵 оглушён '+stun.toFixed(1)+'с':c>.9?'стоит':c>.5?'встаёт/на коленях':'лежит')+' · опор '+st.gf+' · откл. точки захвата '+st.dev.toFixed(2)+' м · контактов '+ncon}}
+ if(++n%15===0){const c=P[1].y;$('#pbds').textContent=(stun>0?' оглушён '+stun.toFixed(1)+'с':c>.9?'стоит':c>.5?'встаёт/на коленях':'лежит')+' · опор '+st.gf+' · откл. точки захвата '+st.dev.toFixed(2)+' м · контактов '+ncon}}
 dom.addEventListener('pointerdown',e=>{if(!on||game||!grp)return;rc2.setFromCamera({x:e.clientX/innerWidth*2-1,y:-(e.clientY/innerHeight)*2+1},cam);
  const h=rc2.intersectObjects(ms,false)[0];if(!h)return;let best=null,bd=1e9;P.forEach(p=>{const d=Math.hypot(p.x-h.point.x,p.y-h.point.y,p.z-h.point.z);if(d<bd){bd=d;best=p}});
  drag={p:best,d:h.distance};ptr=[e.clientX,e.clientY];e.stopImmediatePropagation();e.preventDefault()},true);
